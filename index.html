@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>통합사회2 배틀 퀴즈 : 여고생 vs 사회쌤</title>
+  <title>통합사회2 배틀 퀴즈 : 도전자 vs 사회쌤</title>
   <style>
     :root {
       --bg-page: #F6F1EB;
@@ -386,7 +386,6 @@
       transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
-    /* 캐릭터 아바타 & 표정 전환 */
     .fighter-avatar-wrap {
       position: relative;
       width: 78px;
@@ -407,7 +406,6 @@
       transition: border-color 0.2s, transform 0.2s;
     }
 
-    /* 캐릭터 아래 닉네임 & 상태 표시 */
     .char-nickname-tag {
       font-size: 0.96rem;
       font-weight: 900;
@@ -423,7 +421,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 목숨 5개 하트 바 */
     .hearts-bar {
       display: flex;
       justify-content: center;
@@ -443,7 +440,6 @@
       transform: scale(0.82);
     }
 
-    /* 사회쌤 HP 게이지 */
     .teacher-hp-wrap {
       width: 100%;
       display: flex;
@@ -475,7 +471,6 @@
       color: var(--text-sub);
     }
 
-    /* 중앙 VS 및 날아가는 분필 / 정답 레이저 무대 */
     .battle-center-zone {
       display: flex;
       align-items: center;
@@ -494,7 +489,7 @@
       z-index: 2;
     }
 
-    /* 분필 투척 애니메이션 (오른쪽 사회쌤 -> 왼쪽 여고생) */
+    /* 분필 투척 애니메이션 */
     .chalk-projectile {
       position: absolute;
       top: 42%;
@@ -552,7 +547,6 @@
       animation: throwChalk 0.58s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
     }
 
-    /* 분필 명중 폭발 & 아파하는 말풍선 이펙트 */
     .impact-burst {
       position: absolute;
       top: -10px;
@@ -584,7 +578,6 @@
       100% { transform: scale(0.9) translateY(-10px); opacity: 0; }
     }
 
-    /* 분노/피격 흔들림 애니메이션 */
     @keyframes shakeHit {
       0%, 100% { transform: translateX(0); }
       15% { transform: translateX(-9px) rotate(-2deg); }
@@ -620,7 +613,6 @@
       background-color: #F2FAF3 !important;
     }
 
-    /* 캐릭터 대사 말풍선 */
     .dialogue-bar {
       margin-top: 14px;
       background-color: var(--bg-surface);
@@ -775,7 +767,6 @@
       border-color: var(--wrong-border);
     }
 
-    /* 즉시 피드백 패널 */
     .instant-feedback {
       border-radius: var(--radius-md);
       padding: 16px 18px;
@@ -1071,7 +1062,7 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-badge">통합사회2 배틀</span>
-        <h1>여고생 vs 사회쌤 퀴즈 대결</h1>
+        <h1>도전자 vs 사회쌤 퀴즈 대결</h1>
       </div>
       <div class="header-actions">
         <span id="syncStatusBadge" class="sync-status">랭킹 연동 준비 중...</span>
@@ -1093,7 +1084,7 @@
 
           <div class="vs-preview">
             <div class="vs-char">
-              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="여자 고등학생">
+              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="도전자 캐릭터">
                 <circle cx="50" cy="50" r="46" fill="#FFFDF9" stroke="#5D3A24" stroke-width="3"/>
                 <path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/>
                 <path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/>
@@ -1107,7 +1098,7 @@
                 <ellipse cx="61" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.7"/>
                 <path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
               </svg>
-              <span class="vs-char-name">내 캐릭터 (여고생)</span>
+              <span class="vs-char-name">나 (도전자)</span>
               <span class="vs-char-sub">목숨 ♥♥♥♥♥ (5개)</span>
             </div>
 
@@ -1153,7 +1144,7 @@
           <div>
             <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.15rem;">도전자 닉네임 등록</h3>
             <div class="form-group">
-              <label for="inputNickname">여고생 캐릭터 닉네임 (2~12자)</label>
+              <label for="inputNickname">내 캐릭터 닉네임 (2~12자)</label>
               <input type="text" id="inputNickname" class="form-input" placeholder="예: 사회만점각, 지리요정" maxlength="12" oninput="clearNickError()" />
               <p class="form-hint">다른 사람이 이미 사용 중인 닉네임은 중복으로 차단됩니다.</p>
               <div id="nickErrorBox" class="form-error hidden"></div>
@@ -1167,10 +1158,9 @@
       </div>
     </section>
 
-    <!-- 2. 배틀 퀴즈 풀이 화면 (상단 모션 스테이지) -->
+    <!-- 2. 배틀 퀴즈 풀이 화면 -->
     <section id="view-quiz" class="card hidden">
       <div class="battle-arena" id="battleArena">
-        <!-- 날아가는 분필 오브젝트 -->
         <div id="chalkProjectile" class="chalk-projectile"></div>
 
         <div class="battle-top-info">
@@ -1179,30 +1169,25 @@
         </div>
 
         <div class="battle-stage-grid">
-          <!-- 왼쪽: 내 캐릭터 (여자 고등학생 + 아래에 본인 닉네임 표출) -->
+          <!-- 왼쪽: 내 캐릭터 + 아래 본인 닉네임 -->
           <div id="studentCard" class="fighter-box student">
             <div class="fighter-avatar-wrap" id="studentAvatarWrap">
-              <div class="fighter-avatar" id="studentAvatar">
-                <!-- 기본 표정 SVG (JS에서 상태별 표정 동적 전환) -->
-              </div>
+              <div class="fighter-avatar" id="studentAvatar"></div>
             </div>
-            <div id="studentNameLabel" class="char-nickname-tag">여고생</div>
+            <div id="studentNameLabel" class="char-nickname-tag">도전자</div>
             <div id="heartsBar" class="hearts-bar" title="남은 목숨">
               <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
             </div>
           </div>
 
-          <!-- 중앙: VS -->
           <div class="battle-center-zone">
             <div class="battle-center-vs">VS</div>
           </div>
 
-          <!-- 오른쪽: 상대 캐릭터 (사회쌤) -->
+          <!-- 오른쪽: 사회쌤 -->
           <div id="teacherCard" class="fighter-box teacher">
             <div class="fighter-avatar-wrap" id="teacherAvatarWrap">
-              <div class="fighter-avatar" id="teacherAvatar">
-                <!-- 기본 표정 SVG (JS에서 분노/피격 표정 동적 전환) -->
-              </div>
+              <div class="fighter-avatar" id="teacherAvatar"></div>
             </div>
             <div class="char-nickname-tag">사회쌤</div>
             <div class="teacher-hp-wrap">
@@ -1308,125 +1293,29 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1ycKsqEwUIZ2Iiu_33yRZG9Rh557wu4VbzP3pbkQPpuSpKvN7ylFKeg9Scby0_vZWaA/exec";
 
-    // =========================================================================
-    // [캐릭터 표정별 SVG 그래픽 세트]
-    // =========================================================================
     const AVATARS = {
-      // 1. 여고생 기본/기쁨 표정
-      studentNormal: `
-        <svg width="70" height="70" viewBox="0 0 100 100">
-          <path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/>
-          <path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/>
-          <polygon points="44,70 56,70 50,80" fill="#FFFDF9"/>
-          <path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/>
-          <circle cx="50" cy="46" r="19" fill="#FDE4D0"/>
-          <path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/>
-          <circle cx="43" cy="48" r="2.5" fill="#2A1B12"/>
-          <circle cx="57" cy="48" r="2.5" fill="#2A1B12"/>
-          <ellipse cx="39" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/>
-          <ellipse cx="61" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/>
-          <path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      `,
-      // 2. 여고생 분필 맞고 아파하는 표정 (>_< 눈 + 혹 + 눈물)
-      studentHurt: `
-        <svg width="70" height="70" viewBox="0 0 100 100">
-          <path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/>
-          <path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/>
-          <polygon points="44,70 56,70 50,80" fill="#FFFDF9"/>
-          <path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/>
-          <circle cx="50" cy="46" r="19" fill="#FDE4D0"/>
-          <path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/>
-          <!-- 머리 위 빨간 혹 & 반창고 -->
-          <circle cx="62" cy="29" r="5.5" fill="#E05A47" stroke="#7A2317" stroke-width="1.5"/>
-          <!-- 아파하는 > < 눈 -->
-          <polyline points="39,45 45,48 39,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="61,45 55,48 61,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- 땀방울/눈물 -->
-          <path d="M35 51 Q33 56 35 58 Q37 56 35 51 Z" fill="#6BB6FF"/>
-          <path d="M65 51 Q63 56 65 58 Q67 56 65 51 Z" fill="#6BB6FF"/>
-          <!-- 아야야 일그러진 입 -->
-          <path d="M45 57 Q47.5 53 50 57 Q52.5 53 55 57" stroke="#7A2317" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        </svg>
-      `,
-      // 3. 사회쌤 기본 표정
-      teacherNormal: `
-        <svg width="70" height="70" viewBox="0 0 100 100">
-          <path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/>
-          <polygon points="44,68 56,68 50,82" fill="#FFFDF9"/>
-          <polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/>
-          <circle cx="50" cy="46" r="19" fill="#F6D5B8"/>
-          <path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/>
-          <rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
-          <rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
-          <line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/>
-          <circle cx="41.5" cy="47" r="1.8" fill="#2A1B12"/>
-          <circle cx="58.5" cy="47" r="1.8" fill="#2A1B12"/>
-          <path d="M44 56 Q50 58 56 54" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      `,
-      // 4. 사회쌤 화난 표정 (붉어진 얼굴 + 찌푸린 눈썹 + 분노 마크 + 호통 입)
-      teacherAngry: `
-        <svg width="70" height="70" viewBox="0 0 100 100">
-          <path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/>
-          <polygon points="44,68 56,68 50,82" fill="#FFFDF9"/>
-          <polygon points="48,70 52,70 53,84 50,87 47,84" fill="#C25949"/>
-          <!-- 화나서 붉어진 얼굴 -->
-          <circle cx="50" cy="46" r="19" fill="#F2B39B"/>
-          <path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/>
-          <!-- 이마 위 빠직 분노 마크 -->
-          <path d="M62 26 L65 30 L69 27 M63 33 L66 30 L70 33" stroke="#D64545" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          <!-- 찌푸린 눈썹 -->
-          <line x1="36" y1="39" x2="47" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="64" y1="39" x2="53" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/>
-          <!-- 안경 -->
-          <rect x="36" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/>
-          <rect x="53" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/>
-          <line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/>
-          <circle cx="41.5" cy="47" r="2" fill="#7A2317"/>
-          <circle cx="58.5" cy="47" r="2" fill="#7A2317"/>
-          <!-- 버럭 소리치는 입 -->
-          <ellipse cx="50" cy="57" rx="6" ry="4.5" fill="#7A2317" stroke="#2A1B12" stroke-width="1.8"/>
-        </svg>
-      `,
-      // 5. 사회쌤 정답 맞혔을 때 당황/피격 표정
-      teacherHurt: `
-        <svg width="70" height="70" viewBox="0 0 100 100">
-          <path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/>
-          <polygon points="44,68 56,68 50,82" fill="#FFFDF9"/>
-          <polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/>
-          <circle cx="50" cy="46" r="19" fill="#F6D5B8"/>
-          <path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/>
-          <!-- 삐뚤어진 안경 & > < 눈 -->
-          <g transform="rotate(-7 50 47)">
-            <rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
-            <rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
-            <line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/>
-          </g>
-          <polyline points="39,45 44,47.5 39,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/>
-          <polyline points="61,45 56,47.5 61,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- 식은땀 -->
-          <path d="M68 38 Q66 43 68 45 Q70 43 68 38 Z" fill="#6BB6FF"/>
-          <path d="M45 57 Q50 54 55 57" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      `
+      studentNormal: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/><path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/><polygon points="44,70 56,70 50,80" fill="#FFFDF9"/><path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#FDE4D0"/><path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/><circle cx="43" cy="48" r="2.5" fill="#2A1B12"/><circle cx="57" cy="48" r="2.5" fill="#2A1B12"/><ellipse cx="39" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/><ellipse cx="61" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/><path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      studentHurt: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/><path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/><polygon points="44,70 56,70 50,80" fill="#FFFDF9"/><path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#FDE4D0"/><path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/><circle cx="62" cy="29" r="5.5" fill="#E05A47" stroke="#7A2317" stroke-width="1.5"/><polyline points="39,45 45,48 39,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="61,45 55,48 61,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 51 Q33 56 35 58 Q37 56 35 51 Z" fill="#6BB6FF"/><path d="M65 51 Q63 56 65 58 Q67 56 65 51 Z" fill="#6BB6FF"/><path d="M45 57 Q47.5 53 50 57 Q52.5 53 55 57" stroke="#7A2317" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+      teacherNormal: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/><circle cx="50" cy="46" r="19" fill="#F6D5B8"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/><circle cx="41.5" cy="47" r="1.8" fill="#2A1B12"/><circle cx="58.5" cy="47" r="1.8" fill="#2A1B12"/><path d="M44 56 Q50 58 56 54" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      teacherAngry: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#F2B39B"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><path d="M62 26 L65 30 L69 27 M63 33 L66 30 L70 33" stroke="#D64545" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="36" y1="39" x2="47" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/><line x1="64" y1="39" x2="53" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/><rect x="36" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/><circle cx="41.5" cy="47" r="2" fill="#7A2317"/><circle cx="58.5" cy="47" r="2" fill="#7A2317"/><ellipse cx="50" cy="57" rx="6" ry="4.5" fill="#7A2317" stroke="#2A1B12" stroke-width="1.8"/></svg>`,
+      teacherHurt: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/><circle cx="50" cy="46" r="19" fill="#F6D5B8"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><g transform="rotate(-7 50 47)"><rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/></g><polyline points="39,45 44,47.5 39,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/><polyline points="61,45 56,47.5 61,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/><path d="M68 38 Q66 43 68 45 Q70 43 68 38 Z" fill="#6BB6FF"/><path d="M45 57 Q50 54 55 57" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
     };
 
     const DIALOGUES = {
-      start: { speaker: "teacher", text: ""자, 교과서 덮고! 15문제 다 맞히기 전엔 집에 못 간다?"" },
+      start: { speaker: "teacher", text: '"자, 교과서 덮고! 15문제 다 맞히기 전엔 집에 못 간다?"' },
       correct: [
-        { speaker: "student", text: ""정답! 이 정도는 수업 시간에 다 필기해 뒀다구요!"" },
-        { speaker: "student", text: ""사회쌤, 함정 선지 다 보였어요! 다음 문제 내주세요!"" },
-        { speaker: "student", text: ""완벽 이해 완료! 제 실력 어때요, 쌤?"" },
-        { speaker: "teacher", text: ""크헉! 제법인데?! 학습지를 아주 꼼꼼히 복습했구나!"" }
+        { speaker: "student", text: '"정답! 이 정도는 수업 시간에 다 필기해 뒀다구요!"' },
+        { speaker: "student", text: '"사회쌤, 함정 선지 다 보였어요! 다음 문제 내주세요!"' },
+        { speaker: "student", text: '"완벽 이해 완료! 제 실력 어때요, 쌤?"' },
+        { speaker: "teacher", text: '"크헉! 제법인데?! 학습지를 아주 꼼꼼히 복습했구나!"' }
       ],
       wrong: [
-        { speaker: "teacher", text: ""에잇! 수업 시간에 별표 치라고 했지?! (분필 투척!) 하트 하나 깎인다!"" },
-        { speaker: "student", text: ""아야!! 쌤 분필 아파요...!! 다음 문제는 꼭 맞힐게요!"" },
-        { speaker: "teacher", text: ""거기 함정에 딱 걸렸네! (분필 휙!) 해설 똑바로 읽어!"" },
-        { speaker: "student", text: ""으악, 이마에 분필 맞았어...! 남은 하트로 꼭 만회할게요!"" }
+        { speaker: "teacher", text: '"에잇! 수업 시간에 별표 치라고 했지?! (분필 투척!) 하트 하나 깎인다!"' },
+        { speaker: "student", text: '"아야!! 쌤 분필 아파요...!! 다음 문제는 꼭 맞힐게요!"' },
+        { speaker: "teacher", text: '"거기 함정에 딱 걸렸네! (분필 휙!) 해설 똑바로 읽어!"' },
+        { speaker: "student", text: '"으악, 이마에 분필 맞았어...! 남은 하트로 꼭 만회할게요!"' }
       ],
-      danger: { speaker: "teacher", text: ""목숨이 딱 1개 남았다! 한 번만 더 틀리면 분필 한 통 다 날아간다!"" }
+      danger: { speaker: "teacher", text: '"목숨이 딱 1개 남았다! 한 번만 더 틀리면 분필 한 통 다 날아간다!"' }
     };
 
     const QUESTION_BANK = [
@@ -1448,8 +1337,7 @@
         id: 2,
         unit: "IV-01. 세계화의 양상과 문제",
         stem: "다음 사례를 통해 파악할 수 있는 핵심 개념으로 가장 적절한 것은?",
-        passage: "• 일본 삿포로는 '눈의 왕국'으로 불릴 만큼 눈이 많이 내리는 곳이다. 삿포로는 이러한 지역적 특성을 살려 해마다 삿포로 눈 축제를 개최하여 전 세계 방문객을 유치하고 있다.
-• 에스파냐의 바르셀로나에는 사그라다 파밀리아 성당, 카사 밀라 등 독창적인 건축물이 있어 매년 수많은 외국인이 찾는다.",
+        passage: "• 일본 삿포로는 '눈의 왕국'으로 불릴 만큼 눈이 많이 내리는 곳이다. 삿포로는 이러한 지역적 특성을 살려 해마다 삿포로 눈 축제를 개최하여 전 세계 방문객을 유치하고 있다.\n• 에스파냐의 바르셀로나에는 사그라다 파밀리아 성당, 카사 밀라 등 독창적인 건축물이 있어 매년 수많은 외국인이 찾는다.",
         options: [
           "지역화",
           "문화 획일화",
@@ -1464,10 +1352,7 @@
         id: 3,
         unit: "IV-01. 세계화의 양상과 문제",
         stem: "세계화에 따른 문제점으로 옳은 설명만을 <보기>에서 고른 것은?",
-        passage: "ㄱ. 국가 간 무역 증가로 증대된 부가 일부 선진국에 집중되어 빈부 격차가 심화한다.
-ㄴ. 문화 교류가 활발해지면서 사람들의 생활 양식이 점차 유사해지는 문화 획일화가 나타난다.
-ㄷ. 약소국이나 원주민의 고유문화가 확산되면서 전 세계의 문화 다양성이 크게 증대된다.
-ㄹ. 모든 인류가 추구하는 특수 윤리와 특정 사회에서만 중시되는 보편 윤리가 충돌한다.",
+        passage: "ㄱ. 국가 간 무역 증가로 증대된 부가 일부 선진국에 집중되어 빈부 격차가 심화한다.\nㄴ. 문화 교류가 활발해지면서 사람들의 생활 양식이 점차 유사해지는 문화 획일화가 나타난다.\nㄷ. 약소국이나 원주민의 고유문화가 확산되면서 전 세계의 문화 다양성이 크게 증대된다.\nㄹ. 모든 인류가 추구하는 특수 윤리와 특정 사회에서만 중시되는 보편 윤리가 충돌한다.",
         options: [
           "ㄱ, ㄴ",
           "ㄱ, ㄷ",
@@ -1482,10 +1367,7 @@
         id: 4,
         unit: "IV-01. 세계화의 양상과 문제",
         stem: "세계화의 등장 배경으로 옳은 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 보호 무역 정책의 전면 확대
-ㄴ. 항공·해상 등 교통수단의 발달
-ㄷ. 인터넷 등 정보 통신 기술의 발전
-ㄹ. 세계 무역 기구(WTO)의 출범과 자유 무역 확대",
+        passage: "ㄱ. 보호 무역 정책의 전면 확대\nㄴ. 항공·해상 등 교통수단의 발달\nㄷ. 인터넷 등 정보 통신 기술의 발전\nㄹ. 세계 무역 기구(WTO)의 출범과 자유 무역 확대",
         options: [
           "ㄱ, ㄴ",
           "ㄱ, ㄷ",
@@ -1598,10 +1480,7 @@
         id: 12,
         unit: "IV-02. 평화를 위한 국제 사회의 노력",
         stem: "다음 글에 나타난 카슈미르 분쟁의 발생 원인으로 옳은 것만을 <보기>에서 모두 고른 것은?",
-        passage: "1947년 영국령 인도가 힌두교 중심의 인도와 이슬람교 중심의 파키스탄으로 분리·독립할 당시 귀속이 확정되지 않으면서 갈등이 시작되었다. 이후 인도는 세속 민주주의 정체성 수호와 중국 견제를 위해, 파키스탄은 이슬람 국가로서의 영토적 완결성과 주요 하천의 수자원 확보를 위해 영유권을 두고 대립하고 있다.
-
-<보기>
-ㄱ. 영토    ㄴ. 무역    ㄷ. 문화    ㄹ. 종교    ㅁ. 자원",
+        passage: "1947년 영국령 인도가 힌두교 중심의 인도와 이슬람교 중심의 파키스탄으로 분리·독립할 당시 귀속이 확정되지 않으면서 갈등이 시작되었다. 이후 인도는 세속 민주주의 정체성 수호와 중국 견제를 위해, 파키스탄은 이슬람 국가로서의 영토적 완결성과 주요 하천의 수자원 확보를 위해 영유권을 두고 대립하고 있다.\n\n<보기>\nㄱ. 영토    ㄴ. 무역    ㄷ. 문화    ㄹ. 종교    ㅁ. 자원",
         options: [
           "ㄱ, ㄴ, ㄷ",
           "ㄱ, ㄷ, ㄹ",
@@ -1644,9 +1523,7 @@
         id: 15,
         unit: "IV-02. 평화를 위한 국제 사회의 노력",
         stem: "다음 설명에 해당하는 국제 사회의 행위 주체로 옳은 것은?",
-        passage: "• 개인이나 민간단체를 중심으로 구성된 조직이다.
-• 개별 국가의 이해관계와 상관없이 인권, 보건, 환경 등 인류 보편적 가치를 추구한다.
-• 사례: 국경 없는 의사회(MSF), 그린피스(Greenpeace)",
+        passage: "• 개인이나 민간단체를 중심으로 구성된 조직이다.\n• 개별 국가의 이해관계와 상관없이 인권, 보건, 환경 등 인류 보편적 가치를 추구한다.\n• 사례: 국경 없는 의사회(MSF), 그린피스(Greenpeace)",
         options: [
           "주권 국가",
           "다국적 기업",
@@ -1689,11 +1566,7 @@
         id: 18,
         unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
         stem: "남북 분단의 역사적 흐름을 시기순으로 바르게 나열한 것은?",
-        passage: "ㄱ. 광복 및 미·소의 38도선 군정 실시
-ㄴ. 모스크바 3국 외무장관 회의의 신탁 통치 결정
-ㄷ. 6·25 전쟁 발발
-ㄹ. 남한만의 5·10 총선거 실시 및 대한민국 정부 수립
-ㅁ. 판문점 정전 협정 체결",
+        passage: "ㄱ. 광복 및 미·소의 38도선 군정 실시\nㄴ. 모스크바 3국 외무장관 회의의 신탁 통치 결정\nㄷ. 6·25 전쟁 발발\nㄹ. 남한만의 5·10 총선거 실시 및 대한민국 정부 수립\nㅁ. 판문점 정전 협정 체결",
         options: [
           "ㄱ → ㄴ → ㄷ → ㄹ → ㅁ",
           "ㄱ → ㄴ → ㄹ → ㄷ → ㅁ",
@@ -1736,10 +1609,7 @@
         id: 21,
         unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
         stem: "동아시아 역사 갈등을 해결하기 위한 정부 및 민간의 노력으로 옳은 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 한·중·일 학자와 교사 등이 참여한 3국 공동 역사 편찬 위원회의 공동 역사 교재 발간
-ㄴ. 우리나라 정부의 '동북아 역사 재단' 설립을 통한 역사 왜곡 대응 연구 지원
-ㄷ. 동아시아 청소년 역사 체험 캠프 등 미래 세대 간 문화·역사 교류 행사 개최
-ㄹ. 2004년 한·중 외교부 간 동북공정을 학문적 연구 차원으로 한정하기로 한 합의",
+        passage: "ㄱ. 한·중·일 학자와 교사 등이 참여한 3국 공동 역사 편찬 위원회의 공동 역사 교재 발간\nㄴ. 우리나라 정부의 '동북아 역사 재단' 설립을 통한 역사 왜곡 대응 연구 지원\nㄷ. 동아시아 청소년 역사 체험 캠프 등 미래 세대 간 문화·역사 교류 행사 개최\nㄹ. 2004년 한·중 외교부 간 동북공정을 학문적 연구 차원으로 한정하기로 한 합의",
         options: [
           "ㄱ, ㄴ",
           "ㄷ, ㄹ",
@@ -1824,9 +1694,7 @@
         id: 27,
         unit: "V-01. 세계의 인구와 인구 문제",
         stem: "다음 설명에 해당하는 주요 인구 지표를 순서대로 바르게 연결한 것은?",
-        passage: "• (가): 청장년층 인구 100명에 대한 유소년층과 노년층을 합한 인구 비율
-• (나): 유소년층 인구 100명에 대한 노년층 인구 비율
-• (다): 생산 활동을 할 수 있는 15~64세에 해당하는 청장년층 인구",
+        passage: "• (가): 청장년층 인구 100명에 대한 유소년층과 노년층을 합한 인구 비율\n• (나): 유소년층 인구 100명에 대한 노년층 인구 비율\n• (다): 생산 활동을 할 수 있는 15~64세에 해당하는 청장년층 인구",
         options: [
           "(가) 노령화 지수 - (나) 인구 부양비 - (다) 중위 연령",
           "(가) 인구 부양비 - (나) 노령화 지수 - (다) 생산 연령 인구",
@@ -1841,10 +1709,7 @@
         id: 28,
         unit: "V-01. 세계의 인구와 인구 문제",
         stem: "인구이동의 요인 중 '흡인 요인'에 해당하는 것만을 <보기>에서 고른 것은?",
-        passage: "ㄱ. 풍부한 일자리와 높은 임금 수준
-ㄴ. 정치적 억압과 내전·무력 분쟁
-ㄷ. 우수한 교육·문화·의료 복지 시설
-ㄹ. 빈곤, 실업 및 극심한 자연재해",
+        passage: "ㄱ. 풍부한 일자리와 높은 임금 수준\nㄴ. 정치적 억압과 내전·무력 분쟁\nㄷ. 우수한 교육·문화·의료 복지 시설\nㄹ. 빈곤, 실업 및 극심한 자연재해",
         options: [
           "ㄱ, ㄴ",
           "ㄱ, ㄷ",
@@ -1901,10 +1766,7 @@
         id: 32,
         unit: "V-01. 세계의 인구와 인구 문제",
         stem: "개발 도상국의 인구 문제 양상과 그 영향으로 옳은 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 사망률은 낮아진 반면 출생률은 여전히 높아 인구가 급격히 증가한다.
-ㄴ. 인구 증가 속도가 경제 성장 속도를 앞질러 일자리 부족 문제가 발생한다.
-ㄷ. 도시로 인구가 집중되면서 주택 부족, 교통 혼잡, 환경 오염 등 도시 문제가 나타난다.
-ㄹ. 인구 증가 속도가 식량 생산 속도보다 빨라 기아와 빈곤 문제가 심화된다.",
+        passage: "ㄱ. 사망률은 낮아진 반면 출생률은 여전히 높아 인구가 급격히 증가한다.\nㄴ. 인구 증가 속도가 경제 성장 속도를 앞질러 일자리 부족 문제가 발생한다.\nㄷ. 도시로 인구가 집중되면서 주택 부족, 교통 혼잡, 환경 오염 등 도시 문제가 나타난다.\nㄹ. 인구 증가 속도가 식량 생산 속도보다 빨라 기아와 빈곤 문제가 심화된다.",
         options: [
           "ㄱ, ㄴ",
           "ㄷ, ㄹ",
@@ -2074,10 +1936,7 @@
         id: 44,
         unit: "V-02. 에너지 자원과 지속가능한 발전",
         stem: "오늘날 지구촌 기후변화의 원인과 피해에 대한 설명으로 옳은 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 오늘날의 기후변화는 화석 에너지 사용 증가에 따른 온실가스 배출 등 인위적 원인의 영향이 크다.
-ㄴ. 도시화와 무분별한 토지 개발에 따른 토지 이용도 변화도 기후변화의 인위적 원인에 해당한다.
-ㄷ. 빙하와 만년설이 녹아 해수면이 상승하면서 해안 저지대 침수 피해가 증가하고 있다.
-ㄹ. 태풍, 폭우, 가뭄, 폭설 등 기상 이변이 늘어나고 농작물 재배 환경 등 생태계가 변화하고 있다.",
+        passage: "ㄱ. 오늘날의 기후변화는 화석 에너지 사용 증가에 따른 온실가스 배출 등 인위적 원인의 영향이 크다.\nㄴ. 도시화와 무분별한 토지 개발에 따른 토지 이용도 변화도 기후변화의 인위적 원인에 해당한다.\nㄷ. 빙하와 만년설이 녹아 해수면이 상승하면서 해안 저지대 침수 피해가 증가하고 있다.\nㄹ. 태풍, 폭우, 가뭄, 폭설 등 기상 이변이 늘어나고 농작물 재배 환경 등 생태계가 변화하고 있다.",
         options: [
           "ㄱ, ㄴ",
           "ㄷ, ㄹ",
@@ -2106,9 +1965,7 @@
         id: 46,
         unit: "V-02. 에너지 자원과 지속가능한 발전",
         stem: "기후변화 해결을 위한 국제 사회의 노력과 그 내용을 바르게 연결한 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 교토의정서: 온실가스 배출권 거래제를 도입하여 국가 간 배출 할당량을 사고팔도록 허용하였다.
-ㄴ. 파리 협정: 선진국과 개발 도상국이 모두 온실가스 감축 의무에 동참하도록 규정하였다.
-ㄷ. 탄소 국경 조정 제도(CBAM): 유럽 연합(EU)이 역외 수입품 생산 과정의 탄소 배출량을 추정해 관세를 부과하는 정책이다.",
+        passage: "ㄱ. 교토의정서: 온실가스 배출권 거래제를 도입하여 국가 간 배출 할당량을 사고팔도록 허용하였다.\nㄴ. 파리 협정: 선진국과 개발 도상국이 모두 온실가스 감축 의무에 동참하도록 규정하였다.\nㄷ. 탄소 국경 조정 제도(CBAM): 유럽 연합(EU)이 역외 수입품 생산 과정의 탄소 배출량을 추정해 관세를 부과하는 정책이다.",
         options: [
           "ㄱ",
           "ㄴ",
@@ -2165,10 +2022,7 @@
         id: 50,
         unit: "V-02. 에너지 자원과 지속가능한 발전",
         stem: "지속가능한 발전을 위한 국제적·제도적 방안으로 옳은 것을 <보기>에서 모두 고른 것은?",
-        passage: "ㄱ. 리우 선언 및 의제 21 등 국제 환경 협약 체결
-ㄴ. 지속가능한 발전과 관련된 국내 법률과 정책 마련
-ㄷ. 사회 취약 계층 지원 제도 실시를 통한 사회 통합
-ㄹ. 지속가능한 발전에 대한 학교·사회 교육과 홍보 확대",
+        passage: "ㄱ. 리우 선언 및 의제 21 등 국제 환경 협약 체결\nㄴ. 지속가능한 발전과 관련된 국내 법률과 정책 마련\nㄷ. 사회 취약 계층 지원 제도 실시를 통한 사회 통합\nㄹ. 지속가능한 발전에 대한 학교·사회 교육과 홍보 확대",
         options: [
           "ㄱ, ㄴ",
           "ㄷ, ㄹ",
@@ -2202,11 +2056,13 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       updateSyncBadge();
-      const myOwnedNick = localStorage.getItem(MY_NICK_KEY);
-      if (myOwnedNick) {
-        document.getElementById("inputNickname").value = myOwnedNick;
-        state.nickname = myOwnedNick;
-      }
+      try {
+        const myOwnedNick = localStorage.getItem(MY_NICK_KEY);
+        if (myOwnedNick) {
+          document.getElementById("inputNickname").value = myOwnedNick;
+          state.nickname = myOwnedNick;
+        }
+      } catch (e) {}
     });
 
     function updateSyncBadge() {
@@ -2258,12 +2114,18 @@
     }
 
     async function fetchTakenNicknames() {
+      if (window.location.protocol === "file:") {
+        return [];
+      }
       if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         return [];
       }
       try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
         const url = `${GOOGLE_SCRIPT_URL.trim()}?mode=nicknames&t=${Date.now()}`;
-        const res = await fetch(url, { cache: "no-store" });
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        clearTimeout(timeoutId);
         if (res.ok) {
           const list = await res.json();
           if (Array.isArray(list)) {
@@ -2271,7 +2133,7 @@
           }
         }
       } catch (err) {
-        console.warn("중복 닉네임 확인 중 오류:", err);
+        console.warn("중복 닉네임 확인 생략:", err);
       }
       return [];
     }
@@ -2282,7 +2144,7 @@
 
       if (!candidate) {
         showView("welcome");
-        showNickError("먼저 여고생 캐릭터의 닉네임을 입력해 주세요.");
+        showNickError("먼저 내 캐릭터의 닉네임을 입력해 주세요.");
         return;
       }
 
@@ -2292,10 +2154,13 @@
         return;
       }
 
-      const myOwnedNick = (localStorage.getItem(MY_NICK_KEY) || "").trim().toLowerCase();
+      let myOwnedNick = "";
+      try {
+        myOwnedNick = (localStorage.getItem(MY_NICK_KEY) || "").trim().toLowerCase();
+      } catch (e) {}
       const isMyOwnNick = myOwnedNick && candidate.toLowerCase() === myOwnedNick;
 
-      if (!isMyOwnNick) {
+      if (!isMyOwnNick && window.location.protocol !== "file:") {
         const startBtn = document.getElementById("btnStartQuiz");
         if (startBtn) {
           startBtn.disabled = true;
@@ -2311,14 +2176,16 @@
 
         if (takenList.includes(candidate.toLowerCase())) {
           showView("welcome");
-          showNickError(`"${candidate}"은(는) 이미 다른 학생이 사용 중인 닉네임입니다. 다른 닉네임을 설정해 주세요.`);
+          showNickError(`"${candidate}"은(는) 이미 다른 참여자가 사용 중인 닉네임입니다. 다른 닉네임을 설정해 주세요.`);
           return;
         }
       }
 
       clearNickError();
       state.nickname = candidate;
-      localStorage.setItem(MY_NICK_KEY, candidate);
+      try {
+        localStorage.setItem(MY_NICK_KEY, candidate);
+      } catch (e) {}
 
       const selectedQuestions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
       initBattleSession(selectedQuestions, false);
@@ -2351,7 +2218,6 @@
       state.startTime = Date.now();
       state.elapsedSeconds = 0;
 
-      // 내 캐릭터(여고생) 아래에 본인 닉네임 표출
       document.getElementById("studentNameLabel").textContent = state.nickname;
       document.getElementById("timerLabel").textContent = "경과 시간: 00:00";
 
@@ -2399,24 +2265,20 @@
       textEl.textContent = dlg.text;
     }
 
-    // 오답 시: 사회쌤 분노 + 분필 투척 -> 여고생 피격 및 아파하는 모션 연출
     function playChalkAttackMotion() {
       const teacherCard = document.getElementById("teacherCard");
       const studentCard = document.getElementById("studentCard");
       const chalk = document.getElementById("chalkProjectile");
 
-      // 1. 사회쌤 분노 표정 + 투척 포즈
       document.getElementById("teacherAvatar").innerHTML = AVATARS.teacherAngry;
       teacherCard.classList.remove("teacher-angry-throw");
       void teacherCard.offsetWidth;
       teacherCard.classList.add("teacher-angry-throw");
 
-      // 2. 분필 날아가는 애니메이션 시작
       chalk.classList.remove("flying");
       void chalk.offsetWidth;
       chalk.classList.add("flying");
 
-      // 3. 분필이 여고생에게 도달하는 시점(약 450ms 뒤) 여고생 아파하는 표정 & 피격 흔들림
       setTimeout(() => {
         document.getElementById("studentAvatar").innerHTML = AVATARS.studentHurt;
         studentCard.classList.remove("hit-shake");
@@ -2431,7 +2293,6 @@
       }, 450);
     }
 
-    // 정답 시: 사회쌤 당황/피격 모션 연출
     function playStudentAttackMotion() {
       const teacherCard = document.getElementById("teacherCard");
       document.getElementById("studentAvatar").innerHTML = AVATARS.studentNormal;
@@ -2583,8 +2444,8 @@
 
       if (isGameOver) {
         banner.classList.add("gameover");
-        document.getElementById("resultTitle").textContent = `GAME OVER · 하트 5개 모두 소진!`;
-        document.getElementById("resultSubtitle").textContent = `사회쌤: "아쉽지만 오늘은 보충수업 당첨! 아래 오답 해설로 복습하고 다시 도전해라!"`;
+        document.getElementById("resultTitle").textContent = "GAME OVER · 하트 5개 모두 소진!";
+        document.getElementById("resultSubtitle").textContent = '사회쌤: "아쉽지만 오늘은 보충수업 당첨! 아래 오답 해설로 복습하고 다시 도전해라!"';
       } else {
         document.getElementById("resultTitle").textContent = `VICTORY · ${state.nickname} 승리!`;
         document.getElementById("resultSubtitle").textContent = `남은 목숨 ♥ ${state.lives}개로 사회쌤과의 15라운드 대결을 완주했습니다!`;
@@ -2675,6 +2536,7 @@
     }
 
     async function saveScoreRecord(record) {
+      if (window.location.protocol === "file:") return;
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         try {
           await fetch(GOOGLE_SCRIPT_URL.trim(), {
@@ -2689,6 +2551,7 @@
     }
 
     async function fetchRankings() {
+      if (window.location.protocol === "file:") return [];
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         try {
           const cacheBusterUrl = `${GOOGLE_SCRIPT_URL.trim()}?t=${Date.now()}`;
